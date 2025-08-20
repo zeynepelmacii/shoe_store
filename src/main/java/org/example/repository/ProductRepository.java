@@ -1,0 +1,11 @@
+package org.example.repository;
+
+import org.example.model.ProductModel;
+import org.springframework.data.jpa.repository.JpaRepository;
+
+import java.util.Optional;
+
+public interface ProductRepository extends JpaRepository<ProductModel, String> {
+    ProductModel findByDwhId(String dwhId);
+    ProductModel findByProductId(String productId);
+}

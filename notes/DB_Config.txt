@@ -1,0 +1,47 @@
+CREATE TABLE product (DWH_ID VARCHAR(10) PRIMARY KEY, PRODUCT_ID VARCHAR(10) UNIQUE, PRODUCT_GROUP VARCHAR(50), PRODUCT_NAME VARCHAR(100), COLOR VARCHAR(20), PRICE NUMERIC(10,2), MATERIAL VARCHAR(50), DISCOUNT NUMERIC(5,2), IS_ACTIVE INT);
+
+
+CREATE TABLE BRANCH (DWH_ID VARCHAR(10) PRIMARY KEY, PLACE_ID VARCHAR(10) UNIQUE, PLACE_NAME VARCHAR(50));
+
+
+CREATE TABLE stock (PRODUCT_DWH_ID VARCHAR(10) REFERENCES product(DWH_ID), TOTAL_STOCK INT, BRANCH_DWH_ID VARCHAR(10) REFERENCES BRANCH(DWH_ID), BRANCH_STOCK INT, PRIMARY KEY (PRODUCT_DWH_ID, BRANCH_DWH_ID));
+
+
+
+
+
+
+
+
+INSERT INTO product VALUES ('10001', 'PD1001', 'Heals', 'Cindrella Model Heals', 'Blue', 100, 'Leather', 0, 1),('10002', 'PD1002', 'Heals', 'Sparkle Model Heals', 'Red', 120, 'Suede', 10, 1),('10003', 'PD2001', 'Sneakers', 'AirRun Model S', 'White', 90, 'Mesh', 5, 1),('10004', 'PD2002', 'Sneakers', 'Speedster Model S', 'Black', 95, 'Mesh', 0, 1),('10005', 'PD3001', 'Boots', 'WinterWarm Boots', 'Brown', 150, 'Leather', 15, 1);
+
+INSERT INTO branch VALUES ('20001', 'BR1001', 'Helmond'),('20002', 'BR1002', 'Eindhoven'),('20003', 'BR1003', 'Amsterdam'),('20004', 'BR1004', 'Rotterdam');
+
+INSERT INTO stock VALUES ('10001', 100, '20001', 30),('10001', 100, '20002', 70),('10002', 50, '20001', 20),('10002', 50, '20003', 30),('10003', 80, '20002', 50),('10003', 80, '20003', 30),('10004', 60, '20001', 40),('10004', 60, '20004', 20),('10005', 40, '20003', 25),('10005', 40, '20004', 15);
+
+
+select * from product;
+
+select * from branch;
+
+select * from stock;
+
+
+
+exit
+
+
+psql -U postgres and password
+
+\c shoe_store
+\dt
+
+
+
+
+
+
+
+
+
+
